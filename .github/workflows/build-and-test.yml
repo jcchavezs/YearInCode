@@ -10,15 +10,15 @@ jobs:
       NEXT_PUBLIC_API_URL: http://localhost:3000/api
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
-      - uses: actions/cache@v2
+      - uses: actions/cache@8492260343ad570701412c2f464a5877dc76bace # v2 on 2026-11-27, TODO: use a release instead
         with:
           path: "**/node_modules"
           key: ${{ runner.os }}-modules-${{ hashFiles('**/yarn.lock') }}
 
       - name: Setup Node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1.4.6
         with:
           node-version: "12.20.0"
 
@@ -35,21 +35,21 @@ jobs:
       NEXT_PUBLIC_API_URL: http://localhost:3000/api
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
       - name: Setup Node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1.4.6
         with:
           node-version: "12.20.0"
 
       - name: Cache Next.js build
-        uses: actions/cache@v2
+        uses: actions/cache@8492260343ad570701412c2f464a5877dc76bace # v2 on 2026-11-27, TODO: use a release instead
         with:
           path: ${{ github.workspace }}/.next/cache
           key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}
 
       - name: Cypress run
-        uses: cypress-io/github-action@v2.7.0
+        uses: cypress-io/github-action@6e6d77eeb1dda289679ea46f13aff1ec4d879d55 # v2.7.0
         continue-on-error: true
         with:
           record: true
